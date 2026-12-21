@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Edit Company{% endblock %}
+{% block heading %}Edit Company{% endblock %}
+{% block content %}
+<div id="co-pick">
+  <div class="toolbar">
+    <input id="co-search" type="text" placeholder="Search by name or code" maxlength="40">
+  </div>
+  <table class="grid" id="co-table">
+    <thead><tr><th>Code</th><th>Company</th><th>City</th><th>GSTIN</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">Click a company to edit it. Companies cannot be deleted; untick Active to retire one.</p>
+</div>
+<div id="co-editor" hidden>
+{% set mode = 'edit' %}
+{% include '_company_form.html' %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/company.js') }}"></script>{% endblock %}

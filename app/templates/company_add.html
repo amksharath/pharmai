@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Add Company{% endblock %}
+{% block heading %}Add Company{% endblock %}
+{% block content %}
+{% set mode = 'add' %}
+{% include '_company_form.html' %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/company.js') }}"></script>{% endblock %}

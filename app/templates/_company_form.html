@@ -1,0 +1,36 @@
+<form id="co-form" class="form-grid" autocomplete="off" novalidate data-mode="{{ mode }}">
+  <div class="field"><label for="f-code">Code *</label>
+    <input id="f-code" name="code" type="text" maxlength="10"></div>
+  <div class="field wide"><label for="f-name">Company name *</label>
+    <input id="f-name" name="name" type="text" maxlength="100"></div>
+  <div class="field"><label for="f-short_name">Short name</label>
+    <input id="f-short_name" name="short_name" type="text" maxlength="30"></div>
+  <div class="field wide"><label for="f-address1">Address</label>
+    <input id="f-address1" name="address1" type="text" maxlength="80"></div>
+  <div class="field wide"><label for="f-address2">Address (line 2)</label>
+    <input id="f-address2" name="address2" type="text" maxlength="80"></div>
+  <div class="field"><label for="f-city">City</label>
+    <input id="f-city" name="city" type="text" maxlength="40"></div>
+  <div class="field"><label for="f-state">State</label>
+    <input id="f-state" name="state" type="text" maxlength="40"></div>
+  <div class="field"><label for="f-pincode">Pincode</label>
+    <input id="f-pincode" name="pincode" type="text" maxlength="10"></div>
+  <div class="field"><label for="f-phone">Phone</label>
+    <input id="f-phone" name="phone" type="text" maxlength="40"></div>
+  <div class="field"><label for="f-email">Email</label>
+    <input id="f-email" name="email" type="text" maxlength="80"></div>
+  <div class="field"><label for="f-gstin">GSTIN</label>
+    <input id="f-gstin" name="gstin" type="text" maxlength="15"></div>
+  <div class="field"><label for="f-pan">PAN</label>
+    <input id="f-pan" name="pan" type="text" maxlength="10"></div>
+  <div class="field wide"><label for="f-dl_no">Drug licence no.</label>
+    <input id="f-dl_no" name="dl_no" type="text" maxlength="60"></div>
+  {% if mode == 'edit' %}
+  <div class="field"><label class="check"><input id="f-is_active" name="is_active" type="checkbox"> Active</label></div>
+  {% endif %}
+  <div id="co-msg" class="msg wide" role="alert" hidden></div>
+  <div class="form-actions wide">
+    <button type="submit" id="co-save" class="btn btn-primary" {% if not can_write %}disabled{% endif %}>Save</button>
+    <button type="button" id="co-clear" class="btn btn-plain">{% if mode == 'edit' %}Cancel{% else %}Clear{% endif %}</button>
+  </div>
+</form>

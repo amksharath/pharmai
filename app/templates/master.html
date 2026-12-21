@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ spec.title }}{% endblock %}
+{% block heading %}{{ spec.title }}{% endblock %}
+{% block content %}
+<div id="ms-root" data-spec="{{ spec|tojson|forceescape }}" data-write="{{ 1 if can_write else 0 }}">
+  <div id="ms-pick">
+    <div class="toolbar">
+      <input id="ms-search" type="text" placeholder="Search by name or code" maxlength="40">
+      {% if can_write %}<button id="ms-new" type="button" class="btn btn-primary btn-inline">New {{ spec.title }}</button>{% endif %}
+    </div>
+    <table class="grid" id="ms-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Click a row to edit it. Records cannot be deleted; untick Active to retire one.</p>
+  </div>
+  <div id="ms-editor" hidden>
+    <form id="ms-form" class="form-grid" autocomplete="off" novalidate></form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/master.js') }}"></script>{% endblock %}

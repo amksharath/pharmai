@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmAI - {% block title %}Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="nav-toggle" class="icon-btn" type="button" title="Show or hide the menu">&#9776;</button>
+      <span class="brand-mark small">AI</span>
+      <span class="topbar-title">PharmAI</span>
+      <span class="topbar-company">{{ company }}</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-user" title="{{ user.role }}">User: <b>{{ user.code }}</b> {{ user.name }}</span>
+      <button id="pw-open" class="btn btn-light btn-sm" type="button">Change password</button>
+      <button id="logout" class="btn btn-light btn-sm" type="button">Log out</button>
+    </div>
+  </header>
+
+  <div class="body-row">
+    <nav id="sidenav" class="sidenav" aria-label="Menu">
+      <div id="menu" class="menu"><div class="menu-loading">Loading menu...</div></div>
+    </nav>
+    <main class="content">
+      <h2 class="page-title">{% block heading %}Dashboard{% endblock %}</h2>
+      {% block content %}<div id="workspace" class="workspace"></div>{% endblock %}
+    </main>
+  </div>
+
+  <dialog id="pw-dialog" class="dialog">
+    <form id="pw-form" method="dialog" autocomplete="off">
+      <h3>Change password</h3>
+      <label for="pw-old">Current password</label>
+      <input id="pw-old" type="password" maxlength="128">
+      <label for="pw-new">New password</label>
+      <input id="pw-new" type="password" maxlength="128">
+      <label for="pw-new2">New password again</label>
+      <input id="pw-new2" type="password" maxlength="128">
+      <div id="pw-msg" class="msg" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" id="pw-cancel" class="btn btn-light">Cancel</button>
+        <button type="submit" id="pw-save" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

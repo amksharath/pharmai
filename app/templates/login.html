@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmAI - Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">AI</div>
+      <h1>PharmAI</h1>
+      <p>Pharma distribution ERP</p>
+    </div>
+    <form id="login-form" autocomplete="off" novalidate>
+      <label for="user_code">User code</label>
+      <input id="user_code" name="user_code" type="text" maxlength="20" autofocus required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" maxlength="128" required>
+      <div id="msg" class="msg" role="alert" hidden></div>
+      <button id="go" type="submit" class="btn btn-primary">Log in</button>
+    </form>
+    <p class="login-foot">Authorised users only. Wrong attempts are recorded.</p>
+  </main>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

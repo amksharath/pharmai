@@ -1,0 +1,8 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+SQLAlchemy>=2.0
+PyJWT>=2.8
+python-dotenv>=1.0
+waitress>=3.0
+# SQL Server (Windows and Linux): also needs Microsoft ODBC Driver 17 or 18 installed
+pyodbc>=5.0

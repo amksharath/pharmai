@@ -7,3 +7,4 @@ instance/
 *.db
 .pharmai_db.env
 CLAUDE.local.md
+tests/

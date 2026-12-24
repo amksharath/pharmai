@@ -8,3 +8,8 @@ instance/
 .pharmai_db.env
 CLAUDE.local.md
 tests/
+
+# internal notes, kept off GitHub
+CLAUDE.md
+AGENTS.md
+reports/
